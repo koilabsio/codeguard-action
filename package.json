@@ -1,0 +1,36 @@
+{
+  "name": "codeguard-action",
+  "version": "0.1.0",
+  "description": "GitHub Action to catch hallucinated packages, secrets, and security issues",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/main.ts -o dist --source-map --license licenses.txt",
+    "watch": "tsc -w",
+    "test": "jest",
+    "lint": "eslint src --ext ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koilabsio/codeguard-action.git"
+  },
+  "keywords": [
+    "actions",
+    "security",
+    "npm",
+    "hallucination",
+    "ai"
+  ],
+  "author": "Koi Labs",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0",
+    "@actions/glob": "^0.4.0",
+    "codeguard-core": "file:../core"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@vercel/ncc": "^0.38.1",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,48 @@
+name: 'CodeGuard'
+description: 'Catch hallucinated packages, secrets, and security issues before they ship'
+author: 'Koi Labs'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  score-threshold:
+    description: 'Minimum Vibe Coder Score to pass (0-100)'
+    required: false
+    default: '70'
+  fail-on-hallucinated:
+    description: 'Fail if hallucinated packages are found'
+    required: false
+    default: 'true'
+  fail-on-secrets:
+    description: 'Fail if hardcoded secrets are found'
+    required: false
+    default: 'true'
+  fail-on-typosquat:
+    description: 'Fail if typosquat risks are found'
+    required: false
+    default: 'false'
+  working-directory:
+    description: 'Directory to scan (default: repository root)'
+    required: false
+    default: '.'
+  exclude-patterns:
+    description: 'Comma-separated glob patterns to exclude'
+    required: false
+    default: '**/node_modules/**,**/.git/**,**/dist/**,**/build/**'
+
+outputs:
+  score:
+    description: 'Vibe Coder Score (0-100)'
+  hallucinated-count:
+    description: 'Number of hallucinated packages found'
+  secrets-count:
+    description: 'Number of secrets found'
+  typosquat-count:
+    description: 'Number of typosquat risks found'
+  passed:
+    description: 'Whether the scan passed all checks'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
