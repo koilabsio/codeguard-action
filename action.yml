@@ -1,4 +1,4 @@
-name: 'CodeGuard'
+name: 'CodeGuard by Koi Labs'
 description: 'Catch hallucinated packages, secrets, and security issues before they ship'
 author: 'Koi Labs'
 branding:
